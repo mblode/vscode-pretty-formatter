@@ -3,7 +3,7 @@
 - Twig: format long single-line templates in linear time; 40,000 `{{ a }}` outputs on one line went past the formatting timeout and now take under 1 s.
 - Twig: keep a nameless attribute such as `<k ="">` apart from the tag name, instead of leaving the whole document unformatted.
 - Twig: keep a `<script>` or `<style>` body unchanged when Prettier would not format it the same way twice (invalid CSS such as `t{r:()}@m(`, or a byte order mark).
-- Twig: keep intentional indentation beneath Twig calls that render HTML containers, such as `{{ form_start(form) }}` (mblode/vscode-twig-language-2#128).
+- Twig: keep intentional indentation beneath Twig calls that render HTML containers, such as `{{ form_start(form) }}`, when it is deeper than the formatter's own indent (mblode/vscode-twig-language-2#128). Formatting a selection and then the whole document gives the same result as formatting the document once.
 
 ## 0.3.3
 
