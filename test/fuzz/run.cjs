@@ -7,6 +7,7 @@
 //   not-idempotent    a second format changed the result
 //   second-throw      the formatted output no longer formats
 //   hang / crash / slow (over LIMIT ms)
+// Exits 1 on any finding except slow.
 // Usage: N=10000 SEED=7 npm run fuzz; then node test/fuzz/minimize.cjs <finding.json>
 const { fork } = require("node:child_process");
 const fs = require("node:fs");
@@ -56,7 +57,16 @@ function onMsg(r) {
 }
 function onExit(code) { if (pending) { clearTimeout(timer); record("crash", pending.src, pending.opts, { code }); pending = null; spawn(); next(); } }
 function next() {
-  if (done >= N) { pending = null; child.kill(); console.log(JSON.stringify(counts)); return; }
+  if (done >= N) {
+    pending = null; child.kill(); console.log(JSON.stringify(counts));
+    // "slow" depends on the machine, so it is reported but does not fail the run.
+    const failures = Object.keys(counts).filter((k) => !k.startsWith("res:") && k !== "slow");
+    if (failures.length) {
+      console.error(`Fuzz findings: ${failures.join(", ")}. Inputs are in ${outDir}; shrink one with node test/fuzz/minimize.cjs <file>, fix the formatter and add the input to test/fixtures/regressions.json.`);
+      process.exitCode = 1;
+    }
+    return;
+  }
   done++;
   let src = pick(seeds); const rounds = 1 + Math.floor(rnd() * 3);
   for (let r = 0; r < rounds; r++) src = mutate(src);
