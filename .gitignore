@@ -31,3 +31,4 @@ Temporary Items
 .apdisk
 
 test/php/vendor/
+test/fuzz/findings/

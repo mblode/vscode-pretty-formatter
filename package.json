@@ -71,8 +71,10 @@
   "scripts": {
     "start": "npm run build",
     "build": "node scripts/build.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
     "watch": "node scripts/build.mjs --watch",
     "test": "node --test test/*.test.js",
+    "fuzz": "node test/fuzz/run.cjs",
     "test:extension": "node test/extension/run.cjs",
     "package": "npm run build && vsce package --no-dependencies",
     "vscode:prepublish": "npm run build",
@@ -81,7 +83,8 @@
   "devDependencies": {
     "@vscode/test-electron": "3.1.0",
     "@vscode/vsce": "3.9.2",
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "fast-check": "5.0.1"
   },
   "dependencies": {
     "prettier": "3.9.6",

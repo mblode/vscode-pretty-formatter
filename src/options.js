@@ -34,6 +34,8 @@ const parsers = Object.freeze({
   qml: "qml",
 });
 const languages = Object.keys(parsers);
+// The extension's readOptions. src/formatter/settings.js also exports a readOptions
+// (core copy, Twig extension keys tabSize/indentStyle); this extension reads indentSize. Use this one.
 function readOptions(config, editor) {
   return {
     insertSpaces: editor.insertSpaces,
