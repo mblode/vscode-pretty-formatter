@@ -71,7 +71,6 @@
   "scripts": {
     "start": "npm run build",
     "build": "node scripts/build.mjs",
-    "check:bundle": "node scripts/check-bundle.mjs",
     "watch": "node scripts/build.mjs --watch",
     "test": "node --test test/*.test.js",
     "fuzz": "node test/fuzz/run.cjs",

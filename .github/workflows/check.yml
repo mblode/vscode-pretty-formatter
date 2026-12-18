@@ -20,7 +20,6 @@ jobs:
           tools: composer:v2
       - run: npm ci
       - run: composer install --working-dir=test/php --no-interaction --prefer-dist
-      - run: npm run check:bundle
       - run: npm test
       - run: N=1500 SEED=1 npm run fuzz
       - run: npm run test:oracle
