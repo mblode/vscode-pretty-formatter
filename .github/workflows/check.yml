@@ -20,13 +20,8 @@ jobs:
           tools: composer:v2
       - run: npm ci
       - run: composer install --working-dir=test/php --no-interaction --prefer-dist
-      - run: npm run check:bundle
       - run: npm test
-      # Report-only (enforcement rung 4): the pinned core still fails on the
-      # <k =""> guard bug and two not-idempotent embedded cases. Remove
-      # continue-on-error once the core fix from PR #35 is synced from upstream.
       - run: N=1500 SEED=1 npm run fuzz
-        continue-on-error: true
       - run: npm run test:oracle
       - run: npm run package
       - run: unzip 'pretty-formatter-*.vsix' -d /tmp/twig-vsix

@@ -1,4 +1,6 @@
 node_modules
+# Built by npm run build and vscode:prepublish.
+extension/
 .vscode-test/
 *.vsix
 

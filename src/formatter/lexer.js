@@ -211,7 +211,9 @@ function scan(source) {
       end = at + 2;
       type = "raw";
     } else if (
-      /^<\/?[a-zA-Z][\w:.-]*(?=[\s/>])|^<![a-zA-Z]/.test(source.slice(i))
+      /^<\/?[a-zA-Z][\w:.-]*(?=[\s/>]|\{[{%#])|^<![a-zA-Z]/.test(
+        source.slice(i),
+      )
     ) {
       end = htmlEnd(source, i);
       type = "html";
@@ -274,8 +276,22 @@ function scan(source) {
   return tokens;
 }
 
+// Returns the start of the line containing an offset. Offsets must not decrease
+// between calls, so a whole document is scanned once; a lastIndexOf per token
+// is quadratic on long single lines.
+function lineStarts(source) {
+  let lineStart = 0,
+    scanned = 0;
+  return (offset) => {
+    for (; scanned < offset; scanned++)
+      if (source[scanned] === "\n") lineStart = scanned + 1;
+    return lineStart;
+  };
+}
+
 module.exports = {
   scan,
+  lineStarts,
   twigEnd,
   twigStart,
   twigInfo,
